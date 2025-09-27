@@ -115,7 +115,7 @@ fn update_dynamic_pools(
 
         match registries.0.get_mut(&component_ids) {
             Some(entry) => {
-                commands.entity(sample).insert(entry.label);
+                commands.entity(sample).try_insert(entry.label);
             }
             None => {
                 let label = DynamicPoolLabel(registries.0.len());
@@ -142,7 +142,7 @@ fn update_dynamic_pools(
 
                 registries.0.insert(component_ids, RegistryEntry { label });
 
-                commands.entity(sample).insert(label);
+                commands.entity(sample).try_insert(label);
             }
         }
     }
