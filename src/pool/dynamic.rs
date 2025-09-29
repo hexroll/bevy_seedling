@@ -48,7 +48,7 @@
 //! Note that when no effects are applied, your samples will be queued in the
 //! [`DefaultPool`][crate::prelude::DefaultPool], not a dynamic pool.
 
-use super::{DefaultPoolSize, PoolSize, SamplerPool, sample_effects::EffectOf};
+use super::{sample_effects::EffectOf, DefaultPoolSize, PoolSize, SamplerPool};
 use crate::{
     edge::Connect,
     node::EffectId,
